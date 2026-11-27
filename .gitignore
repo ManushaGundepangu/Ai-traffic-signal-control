@@ -6,6 +6,7 @@ __pycache__/
 *.keras
 .env
 *.pt
+*.mp4
 db.sqlite3
 cv_module/uploads/
 cv_module/live_traffic_data.json
