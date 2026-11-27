@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Upload Traffic Video</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚦</text></svg>">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+   /* =========================================
+   GLOBAL
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f4f7fa;
+    color: #173b6c;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(135deg, #14c9c0, #3b82f6, #7c5cff, #ff5fa2, #ff9f43);
+  background-attachment: fixed;
+
+
+}
+
+
+/* =========================================
+   GOVERNMENT STYLE HEADER
+========================================= */
+
+.gov-header {
+    width: 100%;
+    background: #ffffff;
+    border-bottom: 1px solid #d9e2ec;
+    box-shadow: 0 2px 8px rgba(30, 60, 90, 0.06);
+}
+
+
+/* =========================================
+   MAIN HEADER
+========================================= */
+
+.header-main {
+    max-width: 1320px;
+    margin: auto;
+
+    min-height: 105px;
+
+    padding: 20px 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+
+/* =========================================
+   BRAND
+========================================= */
+
+.brand-section {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+
+/* Logo / Emblem */
+
+.gov-emblem {
+    width: 62px;
+    height: 62px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #eef4fa;
+
+    border: 1px solid #d6e1ec;
+    border-radius: 12px;
+
+    font-size: 34px;
+}
+
+
+/* Title */
+
+.brand-text h1 {
+    margin: 0;
+
+    color: #173b6c;
+
+    font-size: 30px;
+    font-weight: 700;
+
+    letter-spacing: -0.3px;
+}
+
+
+.brand-text p {
+    margin: 5px 0 0;
+
+    color: #60758c;
+
+    font-size: 15px;
+}
+
+
+/* =========================================
+   SYSTEM STATUS
+========================================= */
+
+.system-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 10px 16px;
+
+    background: #f5faf7;
+
+    border: 1px solid #d8eadf;
+    border-radius: 10px;
+}
+
+
+.status-dot {
+    width: 10px;
+    height: 10px;
+
+    background: #159570;
+
+    border-radius: 50%;
+
+    box-shadow: 0 0 0 4px rgba(21, 149, 112, 0.12);
+}
+
+
+.system-status strong {
+    display: block;
+
+    color: #1c5c49;
+
+    font-size: 14px;
+}
+
+
+.system-status small {
+    display: block;
+
+    margin-top: 2px;
+
+    color: #6b7f8f;
+
+    font-size: 12px;
+}
+
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+.main-navigation {
+    max-width: 1320px;
+
+    margin: 0 auto;
+
+    padding: 0 30px 18px;
+
+    display: flex;
+    justify-content: center;
+
+    gap: 16px;
+}
+
+
+.nav-btn {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-height: 52px;
+
+    padding: 12px 26px;
+
+    background: #f7f9fc;
+
+    color: #173b6c;
+
+    border: 1px solid #d6e0ea;
+    border-radius: 10px;
+
+    text-decoration: none;
+
+    font-size: 17px;
+    font-weight: 600;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+/* Hover */
+
+.nav-btn:hover {
+    background: #1e4e8c;
+
+    color: #ffffff;
+
+    border-color: #1e4e8c;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 5px 12px rgba(30, 78, 140, 0.20);
+}
+
+
+/* =========================================
+   PAGE CONTENT
+========================================= */
+
+.page-container {
+    max-width: 1320px;
+
+    margin: 0 auto;
+
+    padding: 30px;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+
+    .header-main {
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 18px;
+    }
+
+    .system-status {
+        align-self: flex-start;
+    }
+
+    .main-navigation {
+        flex-wrap: wrap;
+
+        justify-content: flex-start;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .brand-text h1 {
+        font-size: 23px;
+    }
+
+    .brand-text p {
+        font-size: 13px;
+    }
+
+    .gov-emblem {
+        width: 52px;
+        height: 52px;
+        font-size: 28px;
+    }
+
+    .nav-btn {
+        width: 100%;
+    }
+
+}
+  .wrap { max-width: 1160px; margin: 0 auto; }
+    .direction-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; }
+  .direction-box { background: #f4f7fa; border: 2px dashed #d3d1c7; border-radius: 10px; padding: 14px; text-align: center; }
+  .dir-label { font-weight: 700; color: #21295c; margin-bottom: 8px; font-size: 14px; letter-spacing: 0.5px; }
+  .file-name { font-size: 12px; color: #9aa5b1; margin-top: 8px; word-break: break-all; }
+  
+  nav { display: flex; gap: 16px; font-size: 14px; margin-bottom: 16px; }
+  nav a { text-decoration: none; color: #5a6b7a; }
+  nav a.active { color: #21295c; font-weight: 700; }
+  .navbar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    padding: 15px;
+}
+
+.nav-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 16px 28px;
+    min-height: 56px;
+
+    background: #f1f5f9;
+    color: #1e3a6d;
+    text-decoration: none;
+
+    border: 1px solid #d7e0ea;
+    border-radius: 12px;
+
+    font-size: 20px;
+    font-weight: 600;
+
+    transition: all 0.25s ease;
+}
+
+/* Hover effect */
+.nav-btn:hover {
+    background: #2563eb;
+    color: white;
+    border-color: #2563eb;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(37, 99, 235, 0.25);
+}
+
+  .header { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+  .header .icon { font-size: 34px; }
+  .header h1 { font-size: 22px; color: #21295c; }
+
+  .card { background: white; border-radius: 12px; padding: 24px; box-shadow: 0 1px 6px rgba(0,0,0,0.06); }
+  input[type="file"] { margin: 16px 0; width: 100%; }
+  button {
+    background: #1c7293; color: white; border: none; padding: 12px 20px;
+    border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; width: 100%;
+  }
+  button:hover { background: #155a75; }
+
+  .success-box { background: #e1f5ee; border-radius: 10px; padding: 16px; margin-top: 16px; }
+  .error-box { background: #fbeaf0; color: #d8462f; border-radius: 10px; padding: 16px; margin-top: 16px; }
+  .note { font-size: 12px; color: #9aa5b1; margin-top: 12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="gov-header">
+
+    <div class="header-main">
+
+        <!-- Left: Logo / Emblem -->
+        <div class="brand-section">
+
+            <div class="gov-emblem">
+                🚦
+            </div>
+
+            <div class="brand-text">
+                <h1>AI Traffic Management System</h1>
+                <p>Intelligent • Adaptive • Real-Time Traffic Control</p>
+            </div>
+
+        </div>
+
+        <!-- Right: System Status -->
+        <div class="system-status">
+            <span class="status-dot"></span>
+            <div>
+                <strong>System Online</strong>
+                <small>AI Monitoring Active</small>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Navigation -->
+    <nav class="main-navigation">
+
+        <a href="/" class="nav-btn">
+            Single View
+        </a>
+
+        <a href="/junction/" class="nav-btn">
+            4-Way Junction View
+        </a>
+
+        <a href="/results/" class="nav-btn">
+            Performance Results
+        </a>
+
+        <a href="/upload/" class="nav-btn">
+            Upload Video →
+        </a>
+
+    </nav>
+
+</header>
+
+  <div class="header">
+    <div class="icon">📹</div>
+    <h1>Upload a Traffic Video</h1>
+  </div>
+
+  <div class="card">
+    <p>Upload a short traffic video clip. Our YOLOv8 model will detect and count vehicles, then update the live dashboard automatically.</p>
+
+    <form method="POST" enctype="multipart/form-data">
+      {% csrf_token %}
+      <input type="file" name="video" accept="video/*" required>
+      <button type="submit">Analyze Video</button>
+    </form>
+
+    {% if success %}
+    <div class="success-box">
+      ✅ <b>Analysis complete!</b> Processed {{ frames_processed }} frames.<br>
+      Detected: {{ data.car }} cars, {{ data.bike }} bikes, {{ data.bus }} buses, {{ data.truck }} trucks.<br><br>
+      {% if data.emergency_detected %}
+        <br>🚨 <b>Emergency vehicle detected!</b>
+      {% endif %}
+      <a href="/">→ View updated dashboard</a>
+    </div>
+    {% endif %}
+
+    {% if error %}
+    <div class="error-box">⚠ Error: {{ error }}</div>
+    {% endif %}
+
+    <p class="note">Processing may take 30 seconds to a few minutes depending on video length. Please don't close this tab.</p>
+  </div>
+    <div class="header" style="margin-top:32px;">
+    <div class="icon">🚦</div>
+    <h1>Upload a Full 4-Way Junction</h1>
+  </div>
+
+  <div class="card">
+    <p>Select a video for each approach of the junction. You can leave any direction blank to keep its existing data.</p>
+
+    <form method="POST" action="/upload-junction/" enctype="multipart/form-data">
+      {% csrf_token %}
+
+      <div class="direction-grid">
+        <div class="direction-box">
+          <div class="dir-label">⬆️ NORTH</div>
+          <input type="file" name="north" accept="video/*" onchange="showName(this,'north-name')">
+          <div class="file-name" id="north-name">No file selected</div>
+        </div>
+
+        <div class="direction-box">
+          <div class="dir-label">⬇️ SOUTH</div>
+          <input type="file" name="south" accept="video/*" onchange="showName(this,'south-name')">
+          <div class="file-name" id="south-name">No file selected</div>
+        </div>
+
+        <div class="direction-box">
+          <div class="dir-label">➡️ EAST</div>
+          <input type="file" name="east" accept="video/*" onchange="showName(this,'east-name')">
+          <div class="file-name" id="east-name">No file selected</div>
+        </div>
+
+        <div class="direction-box">
+          <div class="dir-label">⬅️ WEST</div>
+          <input type="file" name="west" accept="video/*" onchange="showName(this,'west-name')">
+          <div class="file-name" id="west-name">No file selected</div>
+        </div>
+      </div>
+
+      <button type="submit" style="margin-top:16px;">Analyze All Directions</button>
+    </form>
+
+    {% if junction_success %}
+    <div class="success-box">
+      ✅ <b>Junction analysis complete!</b><br>
+      {% for direction, r in junction_results.items %}
+        <b>{{ direction|capfirst }}:</b> {{ r.data.car }} cars, {{ r.data.bike }} bikes, {{ r.data.bus }} buses, {{ r.data.truck }} trucks ({{ r.frames }} frames)<br>
+      {% endfor %}
+      {% for direction, err in junction_errors.items %}
+        ⚠ {{ direction|capfirst }} failed: {{ err }}<br>
+      {% endfor %}
+      <br><a href="/junction/">→ View updated junction dashboard</a>
+    </div>
+    {% endif %}
+
+    <p class="note">Processing 4 videos takes longer than one — please be patient while each direction is analyzed.</p>
+  </div>
+
+  <script>
+    function showName(input, targetId) {
+      const el = document.getElementById(targetId);
+      el.textContent = input.files.length ? input.files[0].name : "No file selected";
+      el.style.color = input.files.length ? "#1d9e75" : "#9aa5b1";
+    }
+  </script>
+</div>
+</body>
+</html>

@@ -1,0 +1,13 @@
+import pandas as pd
+df = pd.read_csv("../data/Traffic.csv")
+print(df.head())
+print("\n----- SHAPE -----")
+print(df.shape)
+print("\n----- INFO -----")
+print(df.info())
+print("\n----- DESCRIBE -----")
+print(df.describe())
+print("\n----- TRAFFIC SITUATION VALUE COUNTS -----")
+print(df['Traffic Situation'].value_counts())
+print("\n----- MISSING VALUES -----")
+print(df.isnull().sum())

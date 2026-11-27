@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="refresh" content="10">
+<title>Smart Traffic Signal — Live Status</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚦</text></svg>">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+   /* =========================================
+   GLOBAL
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f4f7fa;
+    color: #173b6c;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(135deg, #14c9c0, #3b82f6, #7c5cff, #ff5fa2, #ff9f43);
+  background-attachment: fixed;
+
+}
+
+
+
+/* =========================================
+   GOVERNMENT STYLE HEADER
+========================================= */
+
+.gov-header {
+    width: 100%;
+    background: #ffffff;
+    border-bottom: 1px solid #d9e2ec;
+    box-shadow: 0 2px 8px rgba(30, 60, 90, 0.06);
+    
+}
+
+/* =========================================
+   MAIN HEADER
+========================================= */
+
+.header-main {
+    max-width: 1320px;
+    margin: auto;
+
+    min-height: 105px;
+
+    padding: 20px 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+
+/* =========================================
+   BRAND
+========================================= */
+
+.brand-section {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+
+/* Logo / Emblem */
+
+.gov-emblem {
+    width: 62px;
+    height: 62px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #eef4fa;
+
+    border: 1px solid #d6e1ec;
+    border-radius: 12px;
+
+    font-size: 34px;
+}
+
+
+/* Title */
+
+.brand-text h1 {
+    margin: 0;
+
+    color: #173b6c;
+
+    font-size: 30px;
+    font-weight: 700;
+
+    letter-spacing: -0.3px;
+}
+
+
+.brand-text p {
+    margin: 5px 0 0;
+
+    color: #60758c;
+
+    font-size: 15px;
+}
+
+
+/* =========================================
+   SYSTEM STATUS
+========================================= */
+
+.system-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 10px 16px;
+
+    background: #f5faf7;
+
+    border: 1px solid #d8eadf;
+    border-radius: 10px;
+}
+
+
+.status-dot {
+    width: 10px;
+    height: 10px;
+
+    background: #159570;
+
+    border-radius: 50%;
+
+    box-shadow: 0 0 0 4px rgba(21, 149, 112, 0.12);
+}
+
+
+.system-status strong {
+    display: block;
+
+    color: #1c5c49;
+
+    font-size: 14px;
+}
+
+
+.system-status small {
+    display: block;
+
+    margin-top: 2px;
+
+    color: #6b7f8f;
+
+    font-size: 12px;
+}
+
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+.main-navigation {
+    max-width: 1320px;
+
+    margin: 0 auto;
+
+    padding: 0 30px 18px;
+
+    display: flex;
+    justify-content: center;
+
+    gap: 16px;
+}
+
+
+.nav-btn {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-height: 52px;
+
+    padding: 12px 26px;
+
+    background: #f7f9fc;
+
+    color: #173b6c;
+
+    border: 1px solid #d6e0ea;
+    border-radius: 10px;
+
+    text-decoration: none;
+
+    font-size: 17px;
+    font-weight: 600;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+/* Hover */
+
+.nav-btn:hover {
+    background: #1e4e8c;
+
+    color: #ffffff;
+
+    border-color: #1e4e8c;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 5px 12px rgba(30, 78, 140, 0.20);
+}
+
+
+/* =========================================
+   PAGE CONTENT
+========================================= */
+
+.page-container {
+    max-width: 1320px;
+
+    margin: 0 auto;
+
+    padding: 30px;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+
+    .header-main {
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 18px;
+    }
+
+    .system-status {
+        align-self: flex-start;
+    }
+
+    .main-navigation {
+        flex-wrap: wrap;
+
+        justify-content: flex-start;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .brand-text h1 {
+        font-size: 23px;
+    }
+
+    .brand-text p {
+        font-size: 13px;
+    }
+
+    .gov-emblem {
+        width: 52px;
+        height: 52px;
+        font-size: 28px;
+    }
+
+    .nav-btn {
+        width: 100%;
+    }
+
+}
+  .wrap { max-width: 1340px; margin: 0 ; }
+
+ 
+
+  .header { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+  .header .icon { font-size: 34px; }
+  .header h1 { font-size: 22px; color: #21295c; }
+  .header p { font-size: 13px; color: #5a6b7a; }
+
+  .status-card {
+    width: 600px;
+    max-width: 100%;
+    min-height: 220px;
+
+    margin: 0 auto 24px;
+    padding: 32px 28px;
+
+    color: white;
+    text-align: center;
+
+    border-radius: 16px;
+
+    /* Professional shadow */
+    box-shadow:
+        0 8px 20px rgba(23, 59, 108, 0.15),
+        0 2px 6px rgba(0, 0, 0, 0.08);
+
+    /* Center content vertically */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    transition: all 0.2s ease;
+} 
+.status-card:hover {
+    transform: translateY(-10px);
+
+    box-shadow:
+        0 12px 28px rgba(23, 59, 108, 0.20),
+        0 4px 10px rgba(0, 0, 0, 0.10);
+}
+.status-card.low    { background: linear-gradient(135deg,#1d9e75,#16805f); }
+  .status-card.normal { background: linear-gradient(135deg,#2f9e44,#237a34); }
+  .status-card.high   { background: linear-gradient(135deg,#e08e0b,#b8720a); }
+  .status-card.heavy  { background: linear-gradient(135deg,#d8462f,#b23522); }
+  .status-emoji { font-size: 48px; margin-bottom: 8px; }
+  .status-title { font-size: 26px; font-weight: 700; margin-bottom: 6px; }
+  .status-sub { font-size: 15px; opacity: 0.95; }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 20px; }
+  .stat-card { background: white; border-radius: 12px; padding: 18px; box-shadow: 0 1px 6px rgba(0,0,0,0.06); text-align: center; }
+  .stat-card .val { font-size: 24px; font-weight: 700; color: #21295c; }
+  .stat-card .lbl { font-size: 12px; color: #5a6b7a; margin-top: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+  .card-block { background: white; border-radius: 12px; padding: 18px 20px; box-shadow: 0 1px 6px rgba(0,0,0,0.06); margin-bottom: 20px; }
+  .card-block h3 { font-size: 13px; color: #5a6b7a; text-transform: uppercase; margin-bottom: 12px; letter-spacing: 0.5px; }
+
+  .veh-row { display: flex; justify-content: space-between; padding: 6px 0; font-size: 14px; }
+  .veh-row span:first-child { color: #5a6b7a; }
+  .veh-row span:last-child { font-weight: 700; color: #21295c; }
+
+  .forecast-box { display: flex; align-items: center; gap: 14px; }
+  .forecast-icon { font-size: 32px; }
+  .forecast-text b { color: #21295c; text-transform: capitalize; }
+  .forecast-missing { color: #9aa5b1; font-size: 13px; font-style: italic; }
+
+  .footer { text-align: center; font-size: 12px; color: #9aa5b1; margin-top: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="gov-header">
+
+    <div class="header-main">
+
+        <!-- Left: Logo / Emblem -->
+        <div class="brand-section">
+
+            <div class="gov-emblem">
+                🚦
+            </div>
+
+            <div class="brand-text">
+                <h1>AI Traffic Management System</h1>
+                <p>Intelligent • Adaptive • Real-Time Traffic Control</p>
+            </div>
+            {% if emergency_detected %}
+<div style="background:#d8462f; color:white; padding:14px 20px; border-radius:10px; margin:16px 0; font-weight:700; text-align:center;">
+  🚨 EMERGENCY VEHICLE DETECTED — SIGNAL OVERRIDE ACTIVE
+</div>
+{% endif %}
+
+        </div>
+
+        <!-- Right: System Status -->
+        <div class="system-status">
+            <span class="status-dot"></span>
+            <div>
+                <strong>System Online</strong>
+                <small>AI Monitoring Active</small>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Navigation -->
+    <nav class="main-navigation">
+
+        <a href="/" class="nav-btn">
+            Single View
+        </a>
+
+        <a href="/junction/" class="nav-btn">
+            4-Way Junction View
+        </a>
+
+        <a href="/results/" class="nav-btn">
+            Performance Results
+        </a>
+
+        <a href="/upload/" class="nav-btn">
+            Upload Video →
+        </a>
+
+    </nav>
+
+
+
+  <div class="status-card {{ prediction }}">
+    <div class="status-emoji">
+      {% if prediction == "low" %}🟢
+      {% elif prediction == "normal" %}🟡
+      {% elif prediction == "high" %}🟠
+      {% else %}🔴{% endif %}
+    </div>
+    <div class="status-title">
+      {% if prediction == "low" %}Traffic is Light
+      {% elif prediction == "normal" %}Traffic is Normal
+      {% elif prediction == "high" %}Traffic is Busy
+      {% else %}Heavy Traffic — Expect Delays{% endif %}
+    </div>
+    <div class="status-sub">
+      {% if prediction == "low" %}Roads are clear. Smooth flow expected.
+      {% elif prediction == "normal" %}Typical traffic for this time.
+      {% elif prediction == "high" %}Some congestion. Plan a little extra time.
+      {% else %}Significant congestion at this junction right now.{% endif %}
+    </div>
+  </div>
+
+  <div class="card-block">
+    <h3>Why this prediction?</h3>
+    <p style="font-size:14px; line-height:1.5;">💡 {{ explanation_text }}</p>
+  </div>
+
+  <div class="card-block">
+    <h3>What's likely next? (AI Forecast)</h3>
+    {% if forecast %}
+    <div class="forecast-box">
+      <div class="forecast-icon">
+        {% if forecast.label == "low" %}🟢{% elif forecast.label == "normal" %}🟡{% elif forecast.label == "high" %}🟠{% else %}🔴{% endif %}
+      </div>
+      <div class="forecast-text">
+        Our LSTM model predicts the <b>next</b> reading will likely be <b>{{ forecast.label }}</b> traffic
+        ({{ forecast.confidence }}% confidence), based on the last {{ history_count }} readings.
+      </div>
+    </div>
+    {% else %}
+    <p class="forecast-missing">Collecting history — forecast will appear after a few more page refreshes (needs 6 readings, have {{ history_count }}).</p>
+    {% endif %}
+  </div>
+
+  <div class="grid">
+    <div class="stat-card"><div class="val">{{ vehicle_count }}</div><div class="lbl">Vehicles Detected</div></div>
+    <div class="stat-card"><div class="val">{{ signal_time }}s</div><div class="lbl">Green Signal Time</div></div>
+  </div>
+
+  <div class="card-block">
+    <h3>Vehicle Breakdown</h3>
+    <div class="veh-row"><span>🚗 Cars</span><span>{{ car }}</span></div>
+    <div class="veh-row"><span>🏍️ Bikes</span><span>{{ bike }}</span></div>
+    <div class="veh-row"><span>🚌 Buses</span><span>{{ bus }}</span></div>
+    <div class="veh-row"><span>🚚 Trucks</span><span>{{ truck }}</span></div>
+  </div>
+
+  <div class="card-block">
+    <h3>Congestion Trend (recent readings)</h3>
+    <canvas id="trendChart" height="90"></canvas>
+  </div>
+
+  <p class="footer">AI confidence: {{ confidence }}% · Auto-refreshes every 10 seconds</p>
+</div>
+
+<script>
+  const ctx = document.getElementById('trendChart');
+  new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: {{ trend_labels|safe }},
+      datasets: [{
+        label: 'Congestion Level (1=low, 4=heavy)',
+        data: {{ trend_scores|safe }},
+        borderColor: '#1c7293',
+        backgroundColor: 'rgba(28,114,147,0.1)',
+        fill: true,
+        tension: 0.3,
+      }]
+    },
+    options: {
+      scales: { y: { min: 0, max: 5, ticks: { stepSize: 1 } } },
+      plugins: { legend: { display: false } }
+    }
+  });
+</script>
+</body>
+</html>

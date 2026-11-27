@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="refresh" content="10">
+<title>4-Way Junction Status</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚦</text></svg>">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+ /* =========================================
+   GLOBAL
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f4f7fa;
+    color: #173b6c;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(135deg, #14c9c0, #3b82f6, #7c5cff, #ff5fa2, #ff9f43);
+  background-attachment: fixed;
+
+}
+
+
+/* =========================================
+   GOVERNMENT STYLE HEADER
+========================================= */
+
+.gov-header {
+    width: 100%;
+    background: #ffffff;
+    border-bottom: 1px solid #d9e2ec;
+    box-shadow: 0 2px 8px rgba(30, 60, 90, 0.06);
+}
+
+
+/* =========================================
+   MAIN HEADER
+========================================= */
+
+.header-main {
+    max-width: 1320px;
+    margin: auto;
+
+    min-height: 105px;
+
+    padding: 20px 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(135deg, #14c9c0, #3b82f6, #7c5cff, #ff5fa2, #ff9f43);
+}
+
+
+/* =========================================
+   BRAND
+========================================= */
+
+.brand-section {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+
+/* Logo / Emblem */
+
+.gov-emblem {
+    width: 62px;
+    height: 62px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #eef4fa;
+
+    border: 1px solid #d6e1ec;
+    border-radius: 12px;
+
+    font-size: 34px;
+}
+
+
+/* Title */
+
+.brand-text h1 {
+    margin: 0;
+
+    color: #173b6c;
+
+    font-size: 30px;
+    font-weight: 700;
+
+    letter-spacing: -0.3px;
+}
+
+
+.brand-text p {
+    margin: 5px 0 0;
+
+    color: #60758c;
+
+    font-size: 15px;
+}
+
+
+/* =========================================
+   SYSTEM STATUS
+========================================= */
+
+.system-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 10px 16px;
+
+    background: #f5faf7;
+
+    border: 1px solid #d8eadf;
+    border-radius: 10px;
+}
+
+
+.status-dot {
+    width: 10px;
+    height: 10px;
+
+    background: #159570;
+
+    border-radius: 50%;
+
+    box-shadow: 0 0 0 4px rgba(21, 149, 112, 0.12);
+}
+
+
+.system-status strong {
+    display: block;
+
+    color: #1c5c49;
+
+    font-size: 14px;
+}
+
+
+.system-status small {
+    display: block;
+
+    margin-top: 2px;
+
+    color: #6b7f8f;
+
+    font-size: 12px;
+}
+
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+.main-navigation {
+    max-width: 1320px;
+
+    margin: 0 auto;
+
+    padding: 0 30px 18px;
+
+    display: flex;
+    justify-content: center;
+
+    gap: 16px;
+}
+
+
+.nav-btn {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-height: 52px;
+
+    padding: 12px 26px;
+
+    background: #f7f9fc;
+
+    color: #173b6c;
+
+    border: 1px solid #d6e0ea;
+    border-radius: 10px;
+
+    text-decoration: none;
+
+    font-size: 17px;
+    font-weight: 600;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+/* Hover */
+
+.nav-btn:hover {
+    background: #1e4e8c;
+
+    color: #ffffff;
+
+    border-color: #1e4e8c;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 5px 12px rgba(30, 78, 140, 0.20);
+}
+
+
+/* =========================================
+   PAGE CONTENT
+========================================= */
+
+.page-container {
+    max-width: 1320px;
+
+    margin: 0 auto;
+
+    padding: 30px;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+
+    .header-main {
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 18px;
+    }
+
+    .system-status {
+        align-self: flex-start;
+    }
+
+    .main-navigation {
+        flex-wrap: wrap;
+
+        justify-content: flex-start;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .brand-text h1 {
+        font-size: 23px;
+    }
+
+    .brand-text p {
+        font-size: 13px;
+    }
+
+    .gov-emblem {
+        width: 52px;
+        height: 52px;
+        font-size: 28px;
+    }
+
+    .nav-btn {
+        width: 100%;
+    }
+
+}
+  .wrap { max-width: 900px; margin: 0 auto; }
+  h1 { color: #21295c; margin-bottom: 4px; }
+  .sub { color: #5a6b7a; margin-bottom: 24px; font-size: 14px; }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .card {
+    border-radius: 14px; padding: 20px; color: white;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+  }
+  .card-block {
+  background: white;
+  border-radius: 12px;
+  padding: 18px 20px;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+}
+.card-block { background: white; border-radius: 12px; padding: 18px 20px; box-shadow: 0 1px 6px rgba(0,0,0,0.06); }
+.card-block h3 { font-size: 13px; color: #5a6b7a; text-transform: uppercase; margin-bottom: 12px; letter-spacing: 0.5px; }
+.card-block h3 {
+  font-size: 13px;
+  color: #5a6b7a;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  letter-spacing: 0.5px;
+}
+  .low    { background: linear-gradient(135deg,#1d9e75,#16805f); }
+  .normal { background: linear-gradient(135deg,#2f9e44,#237a34); }
+  .high   { background: linear-gradient(135deg,#e08e0b,#b8720a); }
+  .heavy  { background: linear-gradient(135deg,#d8462f,#b23522); }
+
+  .dir-name { font-size: 13px; text-transform: uppercase; letter-spacing: 1px; opacity: 0.9; }
+  .status { font-size: 22px; font-weight: 700; margin: 6px 0; text-transform: capitalize; }
+  .green-time { font-size: 32px; font-weight: 800; }
+  .green-time span { font-size: 14px; font-weight: 400; opacity: 0.85; }
+  .meta { font-size: 12px; opacity: 0.85; margin-top: 8px; }
+  .fallback-tag {
+    display: inline-block; background: rgba(255,255,255,0.25);
+    padding: 2px 8px; border-radius: 6px; font-size: 11px; margin-top: 6px;
+  }
+  .footer { text-align: center; color: #9aa5b1; font-size: 12px; margin-top: 20px; }
+</style>
+</head>
+
+<body>
+<div class="card-block" style="margin-bottom:16px;">
+  <h3>🚨 Emergency Vehicle Override</h3>
+  <div style="display:flex; gap:8px; flex-wrap:wrap;">
+    <a href="/junction/?emergency=north" style="padding:8px 14px; background:#d8462f; color:white; border-radius:6px; text-decoration:none; font-size:13px;">North</a>
+    <a href="/junction/?emergency=south" style="padding:8px 14px; background:#d8462f; color:white; border-radius:6px; text-decoration:none; font-size:13px;">South</a>
+    <a href="/junction/?emergency=east" style="padding:8px 14px; background:#d8462f; color:white; border-radius:6px; text-decoration:none; font-size:13px;">East</a>
+    <a href="/junction/?emergency=west" style="padding:8px 14px; background:#d8462f; color:white; border-radius:6px; text-decoration:none; font-size:13px;">West</a>
+    <a href="/junction/" style="padding:8px 14px; background:#5a6b7a; color:white; border-radius:6px; text-decoration:none; font-size:13px;">Clear Override</a>
+  </div>
+</div>
+  
+<header class="gov-header">
+
+    <div class="header-main">
+
+        <!-- Left: Logo / Emblem -->
+        <div class="brand-section">
+
+            <div class="gov-emblem">
+                🚦
+            </div>
+
+            <div class="brand-text">
+                <h1>AI Traffic Management System</h1>
+                <p>Intelligent • Adaptive • Real-Time Traffic Control</p>
+            </div>
+
+        </div>
+
+        <!-- Right: System Status -->
+        <div class="system-status">
+            <span class="status-dot"></span>
+            <div>
+                <strong>System Online</strong>
+                <small>AI Monitoring Active</small>
+            </div>
+        </div>
+
+    </div>
+
+
+
+    <!-- Navigation -->
+    <nav class="main-navigation">
+
+        <a href="/" class="nav-btn">
+            Single View
+        </a>
+
+        <a href="/junction/" class="nav-btn">
+            4-Way Junction View
+        </a>
+
+        <a href="/results/" class="nav-btn">
+            Performance Results
+        </a>
+
+        <a href="/upload/" class="nav-btn">
+            Upload Video →
+        </a>
+
+    </nav>
+
+    
+</div>
+
+</header>
+<div class="wrap">
+  <h1>🚦 4-Way Junction Status</h1>
+  <p class="sub">Live AI-coordinated signal timing — total cycle 120 seconds</p>
+  <div class="meta">... · raw calculated share: {{ d.raw_share }}s</div>
+  <div class="grid">
+    {% for d in directions %}
+    <div class="card {{ d.prediction }}">
+      <div class="dir-name">{{ d.direction }}</div>
+      <div class="status">{{ d.prediction }} traffic</div>
+      <div class="green-time">{{ d.green_time }}<span>s green</span></div>
+      <div class="meta">{{ d.vehicle_count }} vehicles detected · {{ d.confidence }}% confidence</div>
+      {% if d.fallback %}<div class="fallback-tag">⚠ Using safe default (no live data)</div>{% endif %}
+    </div>
+    {% endfor %}
+  </div>
+
+  <p class="footer">Auto-refreshes every 10 seconds · Cycle rebalances based on real-time congestion at each approach</p>
+</div>
+</body>
+</html>
